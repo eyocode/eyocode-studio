@@ -1,0 +1,24 @@
+node_modules
+dist
+.next
+out
+tmp
+.env
+.env.local
+.DS_Store
+
+# Never commit TS build output emitted into src/
+packages/**/src/**/*.js
+packages/**/src/**/*.js.map
+packages/**/src/**/*.d.ts
+packages/**/src/**/*.d.ts.map
+
+.data/
+*.sqlite*
+*.db*
+*.tsbuildinfo
+.env*
+!.env.example
+next-env.d.ts
+*.pem
+*.log

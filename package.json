@@ -1,0 +1,27 @@
+{
+  "name": "eyocode-binary",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "jiti": "^2.7.0",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "dev": "npm run dev -w apps/web -- --hostname 127.0.0.1 -p 3100",
+    "build": "npm run build -w apps/web",
+    "start": "npm run start -w apps/web -- --hostname 127.0.0.1 -p 3100",
+    "check": "tsc -p apps/web --noEmit && tsc -p apps/cli --noEmit",
+    "test": "node --test tests/*.mjs",
+    "geometry": "jiti packages/core/src/tools/verify_geometry_mapping.ts EYO1-AYAY36HDVBX02DKD && TRIALS=10 jiti scripts/e2e_phyllotaxis_roundtrip.ts",
+    "check:core": "tsc -p packages/core --noEmit"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "license": "MIT"
+}
