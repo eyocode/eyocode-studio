@@ -9,7 +9,7 @@
     "jiti": "^2.7.0",
     "prettier": "^3.10.3",
     "sharp": "^0.35.6",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   },
   "scripts": {
     "dev": "npm run dev -w apps/web -- --hostname 127.0.0.1 -p 3100",
