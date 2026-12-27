@@ -1,3 +1,4 @@
+import { resolverUrl } from "../../../../lib/resolver";
 // apps/web/app/api/svg/[id]/route.ts
 import { NextResponse } from "next/server";
 
@@ -127,7 +128,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
       bg: background,
       black,
       tag10: { enabled: true, bitsU10: u10 },
-      resolverUrl: `${origin}/r/${encodeURIComponent(eyocodeId)}`,
+      resolverUrl: resolverUrl(eyocodeId, origin),
       generatedAt,
     };
 

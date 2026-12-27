@@ -1,4 +1,5 @@
 "use client";
+import { resolverUrl } from "../../lib/resolver";
 import { useState, useContext, useRef } from "react";
 import {
   ArrowUpRight,
@@ -32,7 +33,7 @@ export function CreateBinaryCodeForm() {
   const geometry = current?.geometry ?? choice;
   const id = current?.eyocode ?? sample;
   const src = render(id, geometry);
-  const resolver = "/r/" + id;
+  const resolver = resolverUrl(id, typeof window === "undefined" ? "" : window.location.origin);
   function select(g: Geometry) {
     choose(g);
     say("");
@@ -76,7 +77,7 @@ export function CreateBinaryCodeForm() {
       if (mode === "kit") {
         const kit = buildEyocodeKitHtml({
           eyocodeId: id,
-          resolverUrl: location.origin + resolver,
+          resolverUrl: resolver,
           canonicalUrl: current.canonicalUrl,
           geometry,
           svgInline: ensureSvgScales(svg),
@@ -117,7 +118,7 @@ export function CreateBinaryCodeForm() {
   async function clipboard() {
     try {
       if (current) {
-        await navigator.clipboard.writeText(location.origin + resolver);
+        await navigator.clipboard.writeText(resolver);
         say("Resolver link copied.");
       } else {
         setDraft(await navigator.clipboard.readText());

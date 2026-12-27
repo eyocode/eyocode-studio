@@ -42,7 +42,7 @@ test("production link lifecycle with an isolated SQLite database", async (t) => 
       {
         cwd: "apps/web",
         stdio: "inherit",
-        env: { ...process.env, EYOCODE_DATA_DIR: dir },
+        env: { ...process.env, EYOCODE_ORIGIN: "https://studio.eyocode.id", EYOCODE_DATA_DIR: dir },
       },
     );
     for (let i = 0; i < 80; i++) {
@@ -83,6 +83,7 @@ test("production link lifecycle with an isolated SQLite database", async (t) => 
     assert.equal(r.status, 200);
     const s = await r.text();
     assert.ok(s.includes("<svg") && s.includes(g));
+    assert.ok(s.includes(`https://eyocode.id/r/${id}`));
     art.add(s.slice(s.indexOf("</desc>") + 7));
   }
   assert.equal(art.size, 4);
